@@ -6,11 +6,6 @@ slug: /content-creators
 # Content Creators
 
 <iframe width="639" height="359" src="https://www.youtube.com/embed/9T2RUV87sUo" title="The Easiest Way to Make NFTs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
-<br />
-<br />
-
-Here is the blog post in markdown format:
-
 ## Tokenizing Your Content: A New Way to Promote, Protect, and Monetize
 
 As a content creator, you're constantly looking for ways to promote, protect, and monetize your work. But with the ever-changing media landscape and increasing threats to free speech, it's becoming increasingly difficult to rely on traditional platforms like YouTube or social media.

@@ -5,24 +5,37 @@ slug: /buy-and-sell-tokens
 
 # Buy & Sell Tokens
 
-The [Permissionless Software Foundation](https://psfoundation.info) has developed decentralized exchange (DEX) software for buying and selling SLP tokens. Documentation for DEX software can be found at [dex-docs.psfoundation.info](https://dex-docs.psfoundation.info).
+SLP tokens trade on a decentralized exchange that works nothing like the liquidity-pool DEXes familiar from Ethereum: there is **no pool**. A seller posts an Offer; a buyer takes it. Two parties, atomic settlement — if both sides are online, the swap completes in one transaction: BCH moves one way, tokens move the other, and neither side can take the money and run. The protocol is *trustless* and *atomic*.
 
-The DEX is very different from decentralized exchanges such as on ETH and other EVM chains. There is no liquidity pool. Tokens are offered by a seller, and taken by a buyer. There are only two parties involved. The protocol is *trustless* and *atomic*
+The actively developed SLP DEX is **[slpdex.com](https://slpdex.com)**.
 
-In order to sell or purchase tokens, you will need some BCH and a web wallet. There are two versions of the web wallet: one for buyers, and one for sellers.
+## Buying tokens
 
-## Buying Tokens
+Anyone can buy — no account, no permission. All you need is some BCH and a wallet:
 
-Anyone can purchase tokens without any account or permission. All you need is some BCH. Buyers are known as *takers*, because they are taking an Offer. The DEX listings can be viewed and purchased by the Taker web wallet:
+1. Browse the listings on [slpdex.com](https://slpdex.com).
+2. Fund any BCH wallet with a few cents of BCH (the free [web wallet](https://wallet.psfoundation.info) works).
+3. Take the Offer you want; the tokens land in your wallet as part of the same transaction that pays the seller.
 
-- [dex.psfoundation.info](https://dex.psfoundation.info)
+A buyer is called a *taker* — you take an existing Offer.
 
-## Selling Tokens
+## Selling tokens
 
-Selling tokens is a little more complex the buying them. The Seller's software needs to be online in order to finalize a sale. For this reason you will need an account to sell tokens, or you'll need to run your own copy of bch-dex.
+Selling is called *making* an Offer. The seller's software must be online to finalize a sale when a taker appears, so selling needs one of:
 
-Watch the video below for instructions on how to sell tokens on the DEX, and how to request an account for selling tokens on this site:
-- [dex-seller.psfoundation.info](https://dex-seller.psfoundation.info/)
+- a **free account on [slpdex.com](https://slpdex.com)** — the site runs the seller software for you, or
+- **your own instance of the DEX software** if you want to self-host (see below).
 
-<iframe width="639" height="359" src="https://www.youtube.com/embed/0ewHPlb57KM" title="Selling NFTs (simple)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+Watch the walkthrough on creating an account and listing your first token:
 
+<iframe width="639" height="359" src="https://www.youtube.com/embed/0ewHPlb57KM" title="Selling NFTs (simple)" frameborder="0" allow="accelerator; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+
+## How the DEX differs from liquidity-pool exchanges
+
+- **No impermanent loss, no pooled custody.** Offers are direct from maker to taker; nothing sits in a shared contract.
+- **Price discovery is orderbook-style.** Makers set prices; takers decide.
+- **Atomic swaps.** The trade is one BCH transaction (or an on-chain offer Accept transaction) — settlement is instant or not at all.
+
+## For developers
+
+The DEX is open source: **[bch-dex](https://github.com/Permissionless-Software-Foundation/bch-dex)** plus its documentation at [dex-docs.psfoundation.info](https://dex-docs.psfoundation.info). Offers are discovered through Nostr relays, which makes the market censorship-resistant: any Taker or Seller instance sees the same global feed.

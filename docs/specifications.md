@@ -1,5 +1,6 @@
 ---
 sidebar_position: 6
+slug: /specifications
 ---
 
 # Specifications
@@ -17,42 +18,36 @@ Consensus on the interpretation of the OP_RETURN data is achieved through token 
 
 It is important to note that you **cannot send multiple types of SLP tokens in the same transaction**. Also, tokens can be lost if a token-containing output is improperly spent.
 
-### Overview for creating NFTs
-
-*Note: this section should be moved to its own chapter*
-
-The process for creating SLP NFTs involves two main steps according to the NFT1 specification:
-1.  **Create an NFT1 group minting token:** This is a new SLP token specifically created for group minting. The token ID of this group token serves as the **Group ID** for all the NFT children that will be created under it. It is recommended that the decimal precision for the NFT group token is set to 0, although this is not strictly required. NFT1 group minting tokens use **Token Type 0x81** in all their GENESIS, MINT, and SEND transactions.
-2.  **Create individual NFT child tokens:** New SLP tokens representing the individual NFTs are created by spending a quantity greater than 0 of the NFT1 group minting tokens in a new GENESIS transaction. It is recommended that the wallet automatically breaks the Genesis output quantity into multiple outputs, ideally with a value of 1, for outputs intended to create NFT children. NFT1 child tokens have specific requirements:
-    *   They use **Token Type 0x41** in all their GENESIS and SEND transactions.
-    *   The GENESIS transaction *must* include spending a valid NFT1 parent token (quantity > 0) at transaction input index 0.
-    *   The GENESIS quantity *shall* be set to 1.
-    *   They *shall not* have a baton vout (baton vout must be set to 0x4c00 in NFT1 child GENESIS).
-    *   They *shall have* 0 decimal places (decimals must be set to 0x00 in NFT1 child GENESIS).
-
-Wallets that handle NFT1 tokens must ensure they are spent using the correct Token Type field (0x81 for group, 0x41 for child). **Spending an NFT1 group or child token with the wrong Token Type in a SEND transaction will result in the token being burned**.
-
-Wallet user interfaces are recommended to present NFT1 child tokens per Group ID, potentially allowing expansion to view individual tokens. The quantity of NFT1 group minting tokens should be clearly distinguished from the quantity of NFT children. While children can have different names, tickers, or document URIs from their group token, wallets need to determine how best to present this. When creating group tokens, GUIs should clarify that the minted quantity relates to the maximum number of NFT children that can be created, and default decimals to 0.
-
-
-
-
 ## Getting Started with SLP Development
 
-A robust ecosystem of software and tools exists to support SLP token development and usage on Bitcoin Cash.
+A robust ecosystem of software supports SLP token development and usage on Bitcoin Cash.
 
-Wallets modified to support SLP tokens can incorporate token validation schemes to compute token balances and history alongside BCH balances. These wallets parse transactions with SLP OP_RETURN messages and apply consensus rules to filter invalid transactions and track valid tokens. Users can often configure their wallets to only view tokens they are interested in by specifying the token ID. When adding a new token, wallets should advise users to manually verify the token ID hash with a trusted source to avoid counterfeit tokens. Examples of SLP-compatible clients include Electron Cash SLP and Badger. The web wallet available at **wallet.psfoundation.cash** is a popular open-source option.
+**Wallets.** Token-aware wallets parse SLP OP_RETURN messages, apply consensus rules, and track token balances alongside BCH balances. Users can filter by token ID — and should verify a token ID hash against a trusted source before adding it, to avoid counterfeits. Example: the open-source web wallet at [wallet.psfoundation.info](https://wallet.psfoundation.info) (toggle to SLP mode for tokens and `simpleledger:` addresses).
 
-You can also store SLP tokens on **paper wallets** generated using tools like the web-based paper wallet generator available at **paperwallet.fullstack.cash**. Note that paper wallets holding tokens still require some BCH for transaction fees when sweeping the tokens.
+**Cold storage.** SLP tokens can be stored on paper wallets generated at [paperwallet.fullstack.cash](https://paperwallet.fullstack.cash); see the [Cold Storage](/cold-storage) walkthrough. Sweeping stored tokens still requires a little BCH for fees.
 
-For exploring and verifying token transactions, **simpleledger.info** is highlighted as a better block explorer for tokens compared to Blockchair. The **slp-token.fullstack.cash** web app also provides information about specific SLP tokens.
+**Explorers.** [simpleledger.info](https://simpleledger.info) and the [Token Tiger explorer](https://explorer.tokentiger.com) show token metadata, holders and data; BlockChair shows only the raw transactions.
 
-For developers, various libraries and command-line tools are available, including:
-*   **BC HJs** and **bch-js**: JavaScript libraries for crafting custom transactions and interacting with the blockchain.
-*   **minimal-slp-wallet**: A browser and Node.js library with basic wallet and token functions, embedding bch-js.
-*   **slp-mdm**: A library specifically for creating SLP OP_RETURN messages.
-*   **slpjs**: Another JavaScript library providing various SLP functionalities.
-*   **psf-slp-wallet**: A command-line wallet for creating and managing tokens.
-*   Tools for interacting with indexers like **psf-slp-indexer**.
+**Libraries and tools:**
 
-These tools and libraries provide the foundation for building applications that interact with SLP tokens on Bitcoin Cash.
+*   **[bch-js](https://github.com/Permissionless-Software-Foundation/bch-js)** — JavaScript library for crafting custom transactions and speaking to the blockchain.
+*   **[minimal-slp-wallet](https://www.npmjs.com/package/minimal-slp-wallet)** — browser + Node.js wallet engine with token support, embeds bch-js.
+*   **[slp-mdm](https://www.npmjs.com/package/slp-mdm)** — builds SLP OP_RETURN messages (all token types).
+*   **[slpjs](https://www.npmjs.com/package/slpjs)** — additional SLP transaction functionality.
+*   **[slp-mutable-data](https://www.npmjs.com/package/slp-mutable-data)** — reads and updates token data ([Data](/data)).
+*   **[psf-slp-wallet](https://github.com/Permissionless-Software-Foundation/psf-slp-wallet)** — CLI wallet for creating and managing all token types ([Creating Tokens](/creating-tokens)).
+*   **[psf-slp-indexer](https://github.com/Permissionless-Software-Foundation/psf-slp-indexer)** — indexer software for tracking tokens at scale, with per-operator token blacklists for horizontal scaling.
+
+These tools are the foundation for building applications on the SLP token ecosystem.
+
+## SLP Address Format
+
+To reduce the risk of a token-holding UTXO being spent accidentally from a non-token-aware wallet, SLP uses a distinct address format: the same encoding as Bitcoin Cash CashAddr, but with the **`simpleledger:`** prefix instead of `bitcoincash:`. The prefix is part of the checksum, so an SLP address is invalid to BCH-only software and vice versa. Wallets cope with the two formats via converters such as [address.fullstack.cash](https://address.fullstack.cash).
+
+Example SLP address: `simpleledger:qqmtw4c35mpv5rcjnnsrskpxvzajyq3f9ygldn8fj0`.
+
+## Related pages
+
+- NFT1 group/child mechanics: [NFT1](/nft1)
+- Token data (mutable/immutable): [Data](/data)
+- How SLP compares with Cash Tokens: [SLP vs Cash Tokens](/slp-vs-cashtokens)
