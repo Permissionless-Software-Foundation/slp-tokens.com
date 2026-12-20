@@ -13,4 +13,4 @@ The easiest way to make a non-fungible token NFT, is with [TokenTiger.com](https
 
 ## Advanced
 
-If you can install [node.js](https://nodejs.org/en) on your computer, you can run the [psf-slp-wallet command-line interface (CLI) wallet](/fungible-with-data). This CLI app has a full suite of tools for creating all types of SLP tokens, managing minting batons, and managing different token wallets.
+The [psf-slp-wallet command-line interface (CLI) wallet](/fungible-with-data) has a full suite of tools for creating all types of SLP tokens, managing minting batons, and attaching [data](/data).
